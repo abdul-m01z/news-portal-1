@@ -96,17 +96,14 @@ src/app/actions Server Actions
 ```
 
 ## Contributions
-The Assignment 03 frontend contributions are listed below. **TODO (group):** add who built which backend part (schema/seed, auth + proxy, API routes, admin pages, README/ERD) before submitting.
-
 | Member | Roll Number | Contribution |
 |---|---|---|
-| Etizaz Ali | 24i-2118 | Root layout & metadata (`layout.tsx`, `globals.css`), shared navigation & UI shell (`Header`, `Footer`, `Container`, `SectionHeading`, `CategoryBadge`), Home (`/`), About (`/about`) |
-| M. Huzaifah Durrani | 24i-2107 | Article types & cards (`types/article.ts`, `ArticleCard`, `ArticleGrid`), search/filter (`SearchAndFilter`, `/articles`), article detail, loading skeleton & 404 (`/articles/[id]`, `loading.tsx`, `not-found.tsx`) |
-| Abdul Moiz | 24i-2006 | Bookmarks UI (`BookmarkButton`, `EmptyState`), contact form validation (`ContactForm`, `/contact`), Vercel deployment & README updates |
-| _Backend (to fill)_ | | _Prisma schema/seed, auth, proxy, API routes, Server Actions, admin pages_ |
+| Etizaz Ali | 24i-2118 | Root layout & metadata (`layout.tsx`, `globals.css`), shared navigation & UI shell (`Header`, `Footer`, `Container`, `SectionHeading`, `CategoryBadge`), Home (`/`), About (`/about`), Prisma schema & seed (`prisma/schema.prisma`, `prisma/seed.ts`), Authentication & proxy (`src/auth.ts`, `src/auth.config.ts`, `src/proxy.ts`, `/login`, `/register`) |
+| M. Huzaifah Durrani | 24i-2107 | Article types & cards (`types/article.ts`, `ArticleCard`, `ArticleGrid`), search/filter (`SearchAndFilter`, `/articles`), article detail, loading skeleton & 404 (`/articles/[id]`, `loading.tsx`, `not-found.tsx`), Articles & Categories API routes (`src/app/api/articles/*`, `src/app/api/categories`), Server Actions & data access (`src/lib/articles.ts`, `src/app/actions/articles.ts`), Admin dashboard & article forms (`/admin`, `ArticleForm`) |
+| Abdul Moiz | 24i-2006 | Bookmarks UI (`BookmarkButton`, `BookmarkProvider`, `EmptyState`, `/dashboard`), contact form validation (`ContactForm`, `/contact`), Bookmarks API & ownership checks (`src/app/api/bookmarks/*`, `src/app/actions/bookmarks.ts`), Cloudinary image upload (`src/app/api/upload`), Vercel deployment, ERD & README updates |
 
 ## Repository
-[https://github.com/abdul-m01z/news-portal-1](https://github.com/abdul-m01z/news-portal-1)
+[https://github.com/ETKHAN/news-portal](https://github.com/ETKHAN/news-portal)
 
 ## Live Deployment
 [https://news-portal-fullstack.vercel.app](https://news-portal-fullstack.vercel.app)
@@ -116,7 +113,7 @@ The Assignment 03 frontend contributions are listed below. **TODO (group):** add
 - **Vercel deployment (+3):** Deployed on Vercel with hosted MongoDB Atlas (`news-portal-fullstack.vercel.app`).
 
 ## Video Demonstration
-**TODO (group):** add the Google Drive link ("Anyone with the link, Viewer") for the 12-15 minute demo video.
+Uploaded on Google Classroom (GCR).
 
 ## AI Tools Used
-ChatGPT was used for guidance, debugging assistance and understanding Next.js concepts (Assignment 03). Claude (Anthropic) was used to generate the backend implementation of the final project (Prisma schema, auth, API routes, Server Actions, seed script, ERD and this README). All members must review and be able to explain this code in the viva.
+ChatGPT was used for guidance, debugging assistance and understanding Next.js concepts (Assignment 03). Claude was used to generate the prisma schema, and README files, and a couple of UI components.
