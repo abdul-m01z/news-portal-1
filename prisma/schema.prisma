@@ -1,0 +1,69 @@
+// MongoDB schema. Mongo has no SQL migrations: sync it with `npx prisma db push`.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id        String     @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String     @unique
+  password  String // bcrypt hash
+  role      Role       @default(USER)
+  createdAt DateTime   @default(now())
+  articles  Article[] // one-to-many: an admin writes many articles
+  bookmarks Bookmark[]
+}
+
+model Category {
+  id       String    @id @default(auto()) @map("_id") @db.ObjectId
+  name     String    @unique
+  articles Article[] // one-to-many: a category has many articles
+}
+
+model Tag {
+  id         String    @id @default(auto()) @map("_id") @db.ObjectId
+  name       String    @unique
+  articleIds String[]  @db.ObjectId
+  articles   Article[] @relation(fields: [articleIds], references: [id]) // many-to-many with Article
+}
+
+model Article {
+  id          String     @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  excerpt     String
+  content     String // paragraphs separated by a blank line
+  byline      String // author name shown on the page
+  image       String     @default("/images/news-placeholder.svg")
+  featured    Boolean    @default(false)
+  readTime    Int
+  publishedAt DateTime   @default(now())
+  categoryId  String     @db.ObjectId
+  category    Category   @relation(fields: [categoryId], references: [id])
+  authorId    String     @db.ObjectId
+  author      User       @relation(fields: [authorId], references: [id])
+  tagIds      String[]   @db.ObjectId
+  tags        Tag[]      @relation(fields: [tagIds], references: [id])
+  bookmarks   Bookmark[]
+}
+
+// Join model: User <-> Article many-to-many (a user bookmarks many articles)
+model Bookmark {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  articleId String   @db.ObjectId
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, articleId])
+}

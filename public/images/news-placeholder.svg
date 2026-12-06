@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">The Daily Chronicle</title>
+  <desc id="desc">Editorial placeholder artwork for news article images</desc>
+  <rect width="1200" height="675" fill="#e2e8f0"/>
+  <rect x="55" y="55" width="1090" height="565" rx="28" fill="#0f172a"/>
+  <path d="M130 460 L390 220 L565 385 L735 260 L1050 510 L1050 555 L130 555Z" fill="#334155"/>
+  <circle cx="875" cy="205" r="68" fill="#f59e0b"/>
+  <text x="600" y="145" fill="#fbbf24" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="8">THE DAILY</text>
+  <text x="600" y="195" fill="#ffffff" text-anchor="middle" font-family="Georgia,serif" font-size="62" font-weight="bold">CHRONICLE</text>
+  <text x="600" y="590" fill="#cbd5e1" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">NEWS • IDEAS • PERSPECTIVES</text>
+</svg>
