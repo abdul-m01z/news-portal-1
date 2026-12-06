@@ -106,10 +106,14 @@ The Assignment 03 frontend contributions are listed below. **TODO (group):** add
 | _Backend (to fill)_ | | _Prisma schema/seed, auth, proxy, API routes, Server Actions, admin pages_ |
 
 ## Repository
-[https://github.com/ETKHAN/news-portal](https://github.com/ETKHAN/news-portal)
+[https://github.com/abdul-m01z/news-portal-1](https://github.com/abdul-m01z/news-portal-1)
 
 ## Live Deployment
-Not claimed for the final project (the old Assignment 03 frontend deployment is no longer the final app).
+[https://news-portal-fullstack.vercel.app](https://news-portal-fullstack.vercel.app)
+
+## Bonus Features Implemented
+- **Image upload (+2):** Admin article creation/editing supports Cloudinary image uploads via `POST /api/upload` and `ArticleForm`.
+- **Vercel deployment (+3):** Deployed on Vercel with hosted MongoDB Atlas (`news-portal-fullstack.vercel.app`).
 
 ## Video Demonstration
 **TODO (group):** add the Google Drive link ("Anyone with the link, Viewer") for the 12-15 minute demo video.
