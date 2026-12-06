@@ -81,6 +81,7 @@ export async function createArticle(data: ArticleInput, author: { id: string; na
       featured: data.featured,
       readTime: readTimeOf(data.content),
       byline: author.name ?? "Chronicle Desk",
+      ...(data.image ? { image: data.image } : {}),
       categoryId: data.categoryId,
       authorId: author.id,
       tags: { connectOrCreate: tagOps(data.tags) }
@@ -104,6 +105,7 @@ export async function updateArticle(id: string, data: ArticleInput) {
       content: data.content,
       featured: data.featured,
       readTime: readTimeOf(data.content),
+      ...(data.image ? { image: data.image } : {}),
       categoryId: data.categoryId,
       tags: { connectOrCreate: tagOps(data.tags) }
     },

@@ -21,6 +21,12 @@ export const articleSchema = z.object({
   excerpt: required("Excerpt").pipe(z.string().min(10, "Excerpt must be at least 10 characters").max(300)),
   content: required("Content").pipe(z.string().min(20, "Content must be at least 20 characters")),
   categoryId: z.string("Category is required").regex(/^[0-9a-f]{24}$/i, "Category is required"),
+  image: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => v || undefined)
+    .refine((v) => !v || v.startsWith("/") || v.startsWith("https://"), "Image must be a valid URL or path"),
   featured: z.boolean().default(false),
   // comma separated string or array of strings
   tags: z

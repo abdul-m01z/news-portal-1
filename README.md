@@ -70,10 +70,11 @@ JSON errors always look like `{ "error": "message" }`. Statuses: 200/201 success
 | Method | Path | Auth | Role | Body / Query | Response |
 |---|---|---|---|---|---|
 | GET | `/api/articles` | No | - | `?q=&category=Technology&sort=newest\|oldest&page=1&limit=10` | 200 `{ data, total, page, pages }` |
-| POST | `/api/articles` | Yes | ADMIN | `{ title, excerpt, content, categoryId, featured?, tags? }` | 201 article |
+| POST | `/api/articles` | Yes | ADMIN | `{ title, excerpt, content, categoryId, image?, featured?, tags? }` | 201 article |
 | GET | `/api/articles/:id` | No | - | - | 200 article / 404 |
 | PUT | `/api/articles/:id` | Yes | ADMIN | same as POST | 200 article / 404 |
 | DELETE | `/api/articles/:id` | Yes | ADMIN | - | 200 `{ message }` / 404 |
+| POST | `/api/upload` | Yes | ADMIN | `multipart/form-data` (`file`) | 201 `{ url }` (Cloudinary) / 400 |
 | GET | `/api/categories` | No | - | - | 200 category list |
 | GET | `/api/bookmarks` | Yes | USER, ADMIN | - | 200 own bookmarks only |
 | POST | `/api/bookmarks` | Yes | USER, ADMIN | `{ articleId }` | 201 `{ id }` (200 if already saved) |
